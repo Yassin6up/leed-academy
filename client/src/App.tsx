@@ -21,6 +21,8 @@ import DashboardNew from "@/pages/DashboardNew";
 import Subscribe from "@/pages/Subscribe";
 import Auth from "@/pages/Auth";
 import VerifyEmail from "@/pages/auth/VerifyEmail";
+import TermsConditions from "@/pages/TermsConditions";
+import RefundPolicy from "@/pages/RefundPolicy";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminUsers from "@/pages/admin/AdminUsers";
@@ -52,6 +54,8 @@ function Router() {
       <Route path="/course/:id" component={CourseDetail} />
       <Route path="/news" component={News} />
       <Route path="/subscribe/:planId" component={Subscribe} />
+      <Route path="/terms" component={TermsConditions} />
+      <Route path="/refund-policy" component={RefundPolicy} />
 
       {/* Protected Routes */}
       {isAuthenticated && (
