@@ -7,55 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 export function Footer() {
   const { t, language } = useLanguage();
   const currentYear = new Date().getFullYear();
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
   const [isFaqOpen, setIsFaqOpen] = useState(false);
-
-  const termsContent = {
-    en: `
-      <h3>Terms of Service</h3>
-      <p><strong>Last Updated: ${new Date().toLocaleDateString('en-US')}</strong></p>
-      
-      <h4>1. Acceptance of Terms</h4>
-      <p>By accessing and using Leed Academy, you accept and agree to be bound by the terms and provision of this agreement.</p>
-      
-      <h4>2. Educational Purpose</h4>
-      <p>Our platform provides educational content about financial market trading. This is not financial advice. Trading involves risk and you should only trade with money you can afford to lose.</p>
-      
-      <h4>3. User Responsibilities</h4>
-      <p>You are responsible for maintaining the confidentiality of your account and password. You agree to accept responsibility for all activities that occur under your account.</p>
-      
-      <h4>4. Payment and Refunds</h4>
-      <p>All payments are processed securely. Refund policies vary by course and are clearly stated at the time of purchase.</p>
-      
-      <h4>5. Intellectual Property</h4>
-      <p>All course materials, videos, and content are the intellectual property of Leed Academy and may not be redistributed without permission.</p>
-      
-      <h4>6. Limitation of Liability</h4>
-      <p>Leed Academy shall not be liable for any trading losses or damages resulting from the use of our educational materials.</p>
-    `,
-    ar: `
-      <h3>شروط الخدمة</h3>
-      <p><strong>آخر تحديث: ${new Date().toLocaleDateString('ar-EG')}</strong></p>
-      
-      <h4>1. قبول الشروط</h4>
-      <p>باستخدامك لمنصة Leed Academy، فإنك توافق على الالتزام بالشروط والأحكام الواردة في هذه الاتفاقية.</p>
-      
-      <h4>2. الغرض التعليمي</h4>
-      <p>توفر منصتنا محتوى تعليميًا حول تداول الأسواق المالية. هذا ليس نصيحة مالية. التداول ينطوي على مخاطر ويجب أن تتداول فقط بالأموال التي يمكنك تحمل خسارتها.</p>
-      
-      <h4>3. مسؤوليات المستخدم</h4>
-      <p>أنت مسؤول عن الحفاظ على سرية حسابك وكلمة المرور الخاصة بك. توافق على تحمل المسؤولية عن جميع الأنشطة التي تتم تحت حسابك.</p>
-      
-      <h4>4. الدفع والاسترداد</h4>
-      <p>جميع المدفوعات تتم معالجتها بأمان. تختلف سياسات الاسترداد حسب الدورة ويتم ذكرها بوضوح عند الشراء.</p>
-      
-      <h4>5. الملكية الفكرية</h4>
-      <p>جميع المواد التعليمية والفيديوهات والمحتوى هي ملكية فكرية لـ Leed Academy ولا يجوز إعادة توزيعها دون إذن.</p>
-      
-      <h4>6. limitation المسؤولية</h4>
-      <p>لا تتحمل Leed Academy المسؤولية عن أي خسائر تداول أو أضرار ناتجة عن استخدام المواد التعليمية.</p>
-    `
-  };
 
   const faqContent = {
     en: [
@@ -190,13 +142,22 @@ export function Footer() {
                   </button>
                 </li>
                 <li>
-                  <button
-                    onClick={() => setIsTermsOpen(true)}
-                    className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm text-left block py-1 w-full"
+                  <Link
+                    href="/terms"
+                    className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm block py-1"
                     data-testid="footer-link-terms"
                   >
-                    {language === "en" ? "Terms of Service" : "شروط الخدمة"}
-                  </button>
+                    {language === "en" ? "Terms & Conditions" : "الشروط والأحكام"}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/refund-policy"
+                    className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-sm block py-1"
+                    data-testid="footer-link-refund"
+                  >
+                    {language === "en" ? "Refund Policy" : "سياسة الاسترداد"}
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -253,27 +214,6 @@ export function Footer() {
           </div>
         </div>
       </footer>
-
-      {/* Terms of Service Modal */}
-      <Dialog open={isTermsOpen} onOpenChange={setIsTermsOpen}>
-        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center justify-between">
-              <span>{language === "en" ? "Terms of Service" : "شروط الخدمة"}</span>
-              <button
-                onClick={() => setIsTermsOpen(false)}
-                className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </DialogTitle>
-          </DialogHeader>
-          <div
-            className="prose prose-slate dark:prose-invert max-w-none"
-            dangerouslySetInnerHTML={{ __html: termsContent[language] }}
-          />
-        </DialogContent>
-      </Dialog>
 
       {/* FAQ Modal */}
       <Dialog open={isFaqOpen} onOpenChange={setIsFaqOpen}>
